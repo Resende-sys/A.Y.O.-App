@@ -1,0 +1,46 @@
+{
+  "name": "ayo-app",
+  "version": "0.1.0",
+  "description": "A.Y.O. - Hub de produtividade local (tarefas, clientes, contratos, financeiro)",
+  "main": "./out/main/index.js",
+  "author": "Resende-sys",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/electron-run.cjs dev",
+    "build": "electron-vite build",
+    "start": "node scripts/electron-run.cjs preview",
+    "dist": "electron-vite build && electron-builder --win portable",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write ."
+  },
+  "build": {
+    "appId": "com.resende-sys.ayo",
+    "productName": "A.Y.O.",
+    "files": ["out/**/*"],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["portable"]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^2.3.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "prettier": "^3.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.14"
+  }
+}

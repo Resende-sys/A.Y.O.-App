@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1115;
+  color: #e6e6e6;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background: #161922;
+  padding: 20px 12px;
+  flex-shrink: 0;
+}
+
+.sidebar .brand {
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  margin: 0 0 24px 8px;
+  color: #7dd3fc;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #c9ccd4;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.sidebar button:hover {
+  background: #1f2430;
+}
+
+.sidebar button.active {
+  background: #2563eb;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 40px;
+}
+
+.page h1 {
+  margin-top: 0;
+}
+
+.crud-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #161922;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #9aa0ac;
+  min-width: 160px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: #0f1115;
+  border: 1px solid #2a2f3a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e6e6e6;
+  font-size: 0.9rem;
+}
+
+.field textarea {
+  min-height: 38px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.crud-form button,
+.row-actions button {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.crud-form button.secondary {
+  background: #2a2f3a;
+}
+
+.row-actions button {
+  padding: 6px 10px;
+  margin-right: 6px;
+  background: #2a2f3a;
+}
+
+.row-actions button.danger {
+  background: #7f1d1d;
+}
+
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #161922;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.crud-table th,
+.crud-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid #22262f;
+  font-size: 0.9rem;
+}
+
+.crud-table th {
+  color: #9aa0ac;
+  font-weight: 600;
+}
+
+.empty {
+  color: #9aa0ac;
+}
+
+/* Tarefas: cabeçalho da página */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.primary-button {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* Tarefas: tabela */
+
+.task-table tbody tr {
+  cursor: pointer;
+}
+
+.task-table tbody tr:hover {
+  background: #1c202a;
+}
+
+.task-obs {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #9aa0ac;
+}
+
+.open-button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #2a2f3a;
+  background: transparent;
+  color: #c9ccd4;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.open-button:hover {
+  background: #2a2f3a;
+}
+
+/* Tarefas: badges de status/prioridade */
+
+.task-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-gray {
+  background: rgba(154, 160, 172, 0.18);
+  color: #c9ccd4;
+}
+
+.badge-blue {
+  background: rgba(37, 99, 235, 0.2);
+  color: #7dd3fc;
+}
+
+.badge-green {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
+
+.badge-red {
+  background: rgba(239, 68, 68, 0.22);
+  color: #f87171;
+}
+
+.badge-pink {
+  background: rgba(236, 72, 153, 0.2);
+  color: #f472b6;
+}
+
+.badge-yellow {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.badge-teal {
+  background: rgba(20, 184, 166, 0.2);
+  color: #2dd4bf;
+}
+
+/* Tarefas: painel de detalhes (drawer) */
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+}
+
+.task-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 420px;
+  max-width: 90vw;
+  background: #161922;
+  border-left: 1px solid #2a2f3a;
+  z-index: 41;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  animation: drawer-slide-in 0.18s ease-out;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-close {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  color: #9aa0ac;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.drawer-close:hover {
+  color: #e6e6e6;
+}
+
+.drawer-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: #e6e6e6;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.drawer-title:focus {
+  outline: none;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.drawer-props {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #22262f;
+  border-bottom: 1px solid #22262f;
+  padding: 16px 0;
+}
+
+.drawer-prop {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-prop-label {
+  color: #9aa0ac;
+  font-size: 0.85rem;
+}
+
+.drawer-prop input,
+.drawer-prop select {
+  background: #0f1115;
+  border: 1px solid #2a2f3a;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #e6e6e6;
+  font-size: 0.9rem;
+  width: 100%;
+  font-family: inherit;
+}
+
+.drawer-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.drawer-notes textarea {
+  flex: 1;
+  min-height: 220px;
+  background: #0f1115;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  padding: 12px;
+  color: #e6e6e6;
+  font-size: 0.9rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.drawer-delete {
+  margin-top: auto;
+  background: #7f1d1d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.drawer-delete:hover {
+  background: #991b1b;
+}
