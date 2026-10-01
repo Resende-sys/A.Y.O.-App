@@ -1,4 +1,4 @@
-import type { Task } from '../../../shared/types'
+import type { Task, TaskInput } from '../../../shared/types'
 
 interface Meta {
   label: string
@@ -26,3 +26,14 @@ export const PRIORITY_META: Record<Task['priority'], Meta> = {
 export const PRIORITY_OPTIONS = (
   Object.keys(PRIORITY_META) as Task['priority'][]
 ).map((value) => ({ value, label: PRIORITY_META[value].label }))
+
+export function taskToInput(task: Task): TaskInput {
+  return {
+    title: task.title,
+    description: task.description,
+    status: task.status,
+    priority: task.priority,
+    due_date: task.due_date,
+    client_id: task.client_id
+  }
+}

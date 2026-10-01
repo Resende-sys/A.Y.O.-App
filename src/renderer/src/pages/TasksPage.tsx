@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import type { Task } from '../../../shared/types'
+import type { Task, TaskInput } from '../../../shared/types'
 import { TaskDrawer } from '../components/TaskDrawer'
-import { PRIORITY_META, STATUS_META } from './taskMeta'
+import { PRIORITY_META, PRIORITY_OPTIONS, STATUS_META, STATUS_OPTIONS, taskToInput } from './taskMeta'
 
 interface ClientOption {
   id: number
@@ -22,11 +22,6 @@ export function TasksPage(): React.ReactElement {
     })
   }, [])
 
-  function clientName(id: number | null): string {
-    if (id == null) return '—'
-    return clients.find((c) => c.id === id)?.name ?? '—'
-  }
-
   async function handleNewTask(): Promise<void> {
     const created = await window.api.tasks.create({
       title: '',
@@ -34,8 +29,7 @@ export function TasksPage(): React.ReactElement {
       status: 'pendente',
       priority: 'media',
       due_date: null,
-      client_id: null,
-      obs: null
+      client_id: null
     })
     setTasks((prev) => [created, ...prev])
     setSelectedId(created.id)
@@ -48,6 +42,21 @@ export function TasksPage(): React.ReactElement {
   function handleDeleted(id: number): void {
     setTasks((prev) => prev.filter((t) => t.id !== id))
     setSelectedId(null)
+  }
+
+  function patchTask(id: number, patch: Partial<TaskInput>): void {
+    let input: TaskInput | null = null
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.id !== id) return t
+        const next = { ...t, ...patch }
+        input = taskToInput(next)
+        return next
+      })
+    )
+    if (input) {
+      window.api.tasks.update(id, input).then(handleUpdated)
+    }
   }
 
   const selectedTask = tasks.find((t) => t.id === selectedId) ?? null
@@ -74,35 +83,86 @@ export function TasksPage(): React.ReactElement {
               <th>Prioridade</th>
               <th>Data</th>
               <th>Cliente</th>
-              <th>Obs</th>
               <th />
             </tr>
           </thead>
           <tbody>
             {tasks.map((t) => (
-              <tr key={t.id} onClick={() => setSelectedId(t.id)}>
-                <td>{t.title || 'Sem título'}</td>
+              <tr key={t.id}>
                 <td>
-                  <span className={`task-badge ${STATUS_META[t.status].className}`}>
-                    {STATUS_META[t.status].label}
-                  </span>
+                  <input
+                    className="task-title-input"
+                    defaultValue={t.title}
+                    placeholder="Sem título"
+                    onBlur={(e) => {
+                      if (e.target.value !== t.title) patchTask(t.id, { title: e.target.value })
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.currentTarget.blur()
+                    }}
+                  />
                 </td>
                 <td>
-                  <span className={`task-badge ${PRIORITY_META[t.priority].className}`}>
-                    {PRIORITY_META[t.priority].label}
-                  </span>
+                  <select
+                    className={`task-select task-badge ${STATUS_META[t.status].className}`}
+                    value={t.status}
+                    onChange={(e) =>
+                      patchTask(t.id, { status: e.target.value as TaskInput['status'] })
+                    }
+                  >
+                    {STATUS_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
                 </td>
-                <td>{t.due_date ?? '—'}</td>
-                <td>{clientName(t.client_id)}</td>
-                <td className="task-obs">{t.obs ?? '—'}</td>
+                <td>
+                  <select
+                    className={`task-select task-badge ${PRIORITY_META[t.priority].className}`}
+                    value={t.priority}
+                    onChange={(e) =>
+                      patchTask(t.id, { priority: e.target.value as TaskInput['priority'] })
+                    }
+                  >
+                    {PRIORITY_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="date"
+                    className="task-date-input"
+                    value={t.due_date ?? ''}
+                    onChange={(e) => patchTask(t.id, { due_date: e.target.value || null })}
+                  />
+                </td>
+                <td>
+                  <select
+                    className="task-select"
+                    value={t.client_id ?? ''}
+                    onChange={(e) =>
+                      patchTask(t.id, {
+                        client_id: e.target.value ? Number(e.target.value) : null
+                      })
+                    }
+                  >
+                    <option value="">Nenhum</option>
+                    {clients.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </td>
                 <td>
                   <button
                     type="button"
                     className="open-button"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setSelectedId(t.id)
-                    }}
+                    onClick={() => setSelectedId(t.id)}
                   >
                     Abrir
                   </button>

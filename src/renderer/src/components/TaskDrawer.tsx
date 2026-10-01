@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Task, TaskInput } from '../../../shared/types'
-import { PRIORITY_OPTIONS, STATUS_OPTIONS } from '../pages/taskMeta'
+import { PRIORITY_OPTIONS, STATUS_OPTIONS, taskToInput } from '../pages/taskMeta'
 
 interface ClientOption {
   id: number
@@ -15,18 +15,6 @@ interface TaskDrawerProps {
   onDeleted: (id: number) => void
 }
 
-function toInput(task: Task): TaskInput {
-  return {
-    title: task.title,
-    description: task.description,
-    status: task.status,
-    priority: task.priority,
-    due_date: task.due_date,
-    client_id: task.client_id,
-    obs: task.obs
-  }
-}
-
 const DEBOUNCE_MS = 600
 
 export function TaskDrawer({
@@ -36,7 +24,7 @@ export function TaskDrawer({
   onUpdated,
   onDeleted
 }: TaskDrawerProps): React.ReactElement {
-  const [form, setForm] = useState<TaskInput>(() => toInput(task))
+  const [form, setForm] = useState<TaskInput>(() => taskToInput(task))
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
@@ -140,15 +128,6 @@ export function TaskDrawer({
                 </option>
               ))}
             </select>
-          </div>
-
-          <div className="drawer-prop">
-            <span className="drawer-prop-label">Obs</span>
-            <input
-              type="text"
-              value={form.obs ?? ''}
-              onChange={(e) => updateDebounced({ obs: e.target.value || null })}
-            />
           </div>
         </div>
 

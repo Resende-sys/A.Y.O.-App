@@ -8,7 +8,9 @@ import type {
   Contract,
   ContractInput,
   Transaction,
-  TransactionInput
+  TransactionInput,
+  Beat,
+  BeatInput
 } from '../shared/types'
 
 function registerCrud<TRow, TInput extends Record<string, unknown>>(
@@ -56,8 +58,7 @@ export function registerIpcHandlers(): void {
     'status',
     'priority',
     'due_date',
-    'client_id',
-    'obs'
+    'client_id'
   ])
 
   registerCrud<Contract, ContractInput>('contracts', 'contracts', [
@@ -77,5 +78,17 @@ export function registerIpcHandlers(): void {
     'date',
     'client_id',
     'contract_id'
+  ])
+
+  registerCrud<Beat, BeatInput>('beats', 'beats', [
+    'name',
+    'client',
+    'channel',
+    'sale_type',
+    'status',
+    'recurring',
+    'value',
+    'sale_date',
+    'notes'
   ])
 }

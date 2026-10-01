@@ -23,7 +23,8 @@ const api = {
   transactions: crudApi<
     import('../shared/types').TransactionInput,
     import('../shared/types').Transaction
-  >('transactions')
+  >('transactions'),
+  beats: crudApi<import('../shared/types').BeatInput, import('../shared/types').Beat>('beats')
 }
 
 contextBridge.exposeInMainWorld('api', api)
